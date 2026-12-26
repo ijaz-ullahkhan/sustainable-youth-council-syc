@@ -1,0 +1,116 @@
+/* Effects layer: design only, no content changes */
+.fx-bar{position:fixed;inset:0 0 auto;height:4px;background:linear-gradient(90deg,var(--sign),var(--band));transform:scaleX(0);transform-origin:left;z-index:30}
+[dir=rtl] .fx-bar{transform-origin:right}
+.fx-sky{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:15;opacity:.3}
+.wall{background-image:radial-gradient(60% 70% at 85% 10%,#f5c33038,transparent 70%),radial-gradient(50% 60% at 5% 90%,#0e5a4630,transparent 70%),radial-gradient(#0e5a4622 1.5px,transparent 2px);background-size:140% 140%,140% 140%,26px 26px;animation:fx-drift 16s ease-in-out infinite alternate}
+.tint{background-image:radial-gradient(#0e5a461c 1.5px,transparent 2px);background-size:26px 26px}
+@keyframes fx-drift{to{background-position:100% 40%,0 60%,26px 26px}}
+[lang=en] h1{background:linear-gradient(100deg,var(--band) 35%,#1f9d72 50%,var(--band) 65%) 0/250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;padding-bottom:.08em;animation:fx-shine 7s linear infinite}
+.on-band h1,[lang=en] .on-band h1{background:none;color:#fff}
+@keyframes fx-shine{from{background-position:100% 0}to{background-position:-150% 0}}
+h2::after{content:"";display:block;width:72px;height:5px;margin-top:10px;border-radius:5px;background:var(--sign);animation:fx-grow 3s ease-in-out infinite alternate}
+.ask h2::after,.proof h2::after{margin-inline:0}
+@keyframes fx-grow{to{width:128px}}
+.btn{position:relative;overflow:hidden;border-radius:40px;transition:translate .25s,box-shadow .25s,background-color .25s}
+.btn::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 35%,#ffffff70 50%,transparent 65%);translate:-110% 0;transition:translate .6s;pointer-events:none}
+.btn:hover,.btn:focus-visible{translate:0 -3px;box-shadow:0 10px 22px #0a483840}
+.btn:hover::after{translate:110% 0}
+.btn.sign{animation:fx-pulse 2.6s infinite}
+@keyframes fx-pulse{0%{box-shadow:0 0 0 0 #f5c330aa}70%,100%{box-shadow:0 0 0 14px #f5c33000}}
+.links a,.foot nav a{transition:translate .2s}
+.links a:hover,.foot nav a:hover{translate:0 -2px}
+.brand .mark{transition:rotate .5s,scale .5s}
+.brand:hover .mark{rotate:-8deg;scale:1.12}
+.fx-tilt{transition:transform .2s ease-out,box-shadow .3s;transform-style:preserve-3d}
+.fx-tilt:hover{box-shadow:0 22px 40px -18px #0a483870}
+.fact,.acct,.box{border-radius:14px;box-shadow:0 8px 26px -18px #0a483880}
+.fact{padding:18px 20px;background:linear-gradient(160deg,#fff,#f1f8f3);border:1px solid var(--line);border-top:4px solid var(--band);color:var(--ink)}
+.fact .soft{color:var(--soft)}
+input,select,textarea{transition:box-shadow .2s}
+input:focus,select:focus,textarea:focus{box-shadow:0 0 0 4px #f5c33066}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.fx-sky{display:none}}
+@media print{.fx-sky,.fx-bar{display:none}}
+
+/* Level 2 */
+[lang=en] h1{background:none;color:var(--band)}
+.on-band h1{color:#fff}
+.fx-w{display:inline-block}
+.wall{position:relative;isolation:isolate;background-color:#e3efe6;background-image:radial-gradient(40% 55% at 80% 20%,#f5c33070,transparent 70%),radial-gradient(45% 60% at 10% 80%,#1f9d7260,transparent 70%),radial-gradient(35% 45% at 45% 40%,#7ddcb060,transparent 70%);background-size:160% 160%;animation:fx-aurora 9s ease-in-out infinite alternate}
+.wall .top{background:#ffffff8c;backdrop-filter:blur(10px);z-index:12}
+@keyframes fx-aurora{to{background-position:100% 100%,60% 0,0 80%}}
+.fx-globe{position:absolute;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
+.proof,.band,.foot{background-image:linear-gradient(120deg,#0a4838,#14805f,#0e5a46,#0a3a2e);background-size:300% 300%;animation:fx-flow 8s ease infinite alternate}
+@keyframes fx-flow{to{background-position:100% 100%}}
+main img{transition:scale .5s,rotate .5s,filter .5s,box-shadow .5s;animation:fx-breathe 9s ease-in-out infinite alternate}
+@keyframes fx-breathe{to{filter:saturate(1.25) brightness(1.05)}}
+.wallpics li,.faces li{perspective:700px}
+.wallpics img{border-radius:14px}
+.wallpics a:hover img,.faces img:hover,.wallpics li:hover img{scale:1.08;rotate:-2deg;box-shadow:0 24px 40px -16px #0a4838a0}
+.proof{overflow:hidden}
+.proof>img{animation:fx-zoom 12s ease-in-out infinite alternate}
+@keyframes fx-zoom{to{scale:1.12}}
+.proof li{transition:padding .3s,color .3s}
+.proof li:hover{padding-inline-start:16px;color:var(--sign)}
+.rows{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:18px;align-content:start}
+.rows>*{position:relative;display:block;padding:24px;border:1px solid var(--line);border-radius:18px;background:linear-gradient(150deg,#fff 55%,#e3efe6);box-shadow:0 14px 30px -22px #0a4838}
+.rows>*::before{content:"";display:block;width:46px;height:46px;margin-bottom:14px;border-radius:50% 0;background:linear-gradient(135deg,var(--sign),#1f9d72);transition:rotate .6s,border-radius .6s}
+.rows>*:hover{background:linear-gradient(150deg,#fff,#fff3c8);border-color:var(--sign)}
+.rows>*:hover::before{rotate:180deg;border-radius:50%}
+.steps>li{transition:translate .3s}
+.steps>li:hover{translate:0 -6px}
+.card{animation:fx-float 5s ease-in-out infinite alternate;box-shadow:0 30px 45px -25px #0a4838}
+@keyframes fx-float{to{translate:0 -14px}}
+.btn{animation:fx-bob 2.4s ease-in-out infinite alternate}
+.btn.sign{animation:fx-bob 2.4s ease-in-out infinite alternate,fx-pulse 2.4s infinite}
+@keyframes fx-bob{to{transform:translateY(-4px)}}
+.btn:hover{scale:1.07}
+.fx-glow{position:fixed;left:-180px;top:-180px;width:360px;height:360px;border-radius:50%;background:radial-gradient(#f5c33045,transparent 68%);pointer-events:none;z-index:14}
+.fx-sky{opacity:.5}
+@media (prefers-reduced-motion:reduce){.fx-globe,.fx-glow{display:none}}
+
+/* Level 3: fonts, header, footer, photo frames */
+@font-face{font-family:Playfair;src:url(../assets/playfair-display.woff2) format("woff2");font-weight:400 900;font-display:swap}
+@font-face{font-family:Jakarta;src:url(../assets/plus-jakarta-sans.woff2) format("woff2");font-weight:200 800;font-display:swap}
+html[lang=en]{--sans:Jakarta,system-ui,sans-serif;--display:Playfair,Georgia,serif;--num:Jakarta,sans-serif}
+[lang=en] h1,[lang=en] h2,[lang=en] h3{font-stretch:normal;letter-spacing:-.01em}
+.top{animation:fx-down .9s both}
+@keyframes fx-down{from{translate:0 -100%;opacity:0}}
+.top::after,.foot::before{content:"";position:absolute;inset:auto 0 0;height:4px;background:linear-gradient(90deg,#f5c330,#1f9d72,#7ddcb0,#f5c330);background-size:200%;animation:fx-line 3s linear infinite}
+@keyframes fx-line{to{background-position:200% 0}}
+.brand .mark{animation:fx-sway 3s ease-in-out infinite alternate;transform-origin:50% 90%}
+@keyframes fx-sway{from{transform:rotate(-9deg)}to{transform:rotate(9deg)}}
+.links a,.lang,.menu summary{animation:fx-in .7s both}
+.links a:nth-child(2n){animation-delay:.15s}.lang{animation-delay:.3s}.menu summary{animation-delay:.45s}
+@keyframes fx-in{from{opacity:0;transform:translateY(-18px)}}
+.menu[open] nav a{animation:fx-in .4s both}
+.lang,.menu summary{transition:scale .25s,rotate .25s}
+.lang:hover,.menu summary:hover{scale:1.1;rotate:-3deg}
+.foot{position:relative;overflow:hidden}
+.foot::before{inset:0 0 auto}
+.foot::after{content:"";position:absolute;width:420px;height:420px;inset-inline-end:-120px;bottom:-260px;border-radius:42% 58% 55% 45%;border:40px solid #f5c33022;animation:fx-turn 14s linear infinite;pointer-events:none}
+@keyframes fx-turn{to{rotate:360deg}}
+.foot nav a{position:relative;z-index:1;transition:translate .25s,color .25s}
+.foot nav a:hover{translate:8px 0;color:var(--sign)}
+.btn.sign{background-image:linear-gradient(100deg,#f5c330,#ffe07a,#f5a830,#f5c330);background-size:300%;animation:fx-bob 2.4s ease-in-out infinite alternate,fx-line 3s linear infinite}
+.btn:active{scale:.94}
+/* hero photo: morphing leaf frame */
+.wall img:not(.mark){border:6px solid #fff;border-radius:42% 8% 42% 8%;box-shadow:-18px 18px 0 #f5c330,0 30px 50px -20px #0a4838;animation:fx-morph 7s ease-in-out infinite alternate}
+@keyframes fx-morph{to{border-radius:8% 42% 8% 42%;box-shadow:18px 18px 0 #1f9d72,0 30px 50px -20px #0a4838}}
+/* big feature photo */
+.proof>img{clip-path:polygon(0 0,100% 0,88% 100%,0 100%)}
+[dir=rtl] .proof>img{clip-path:polygon(0 0,100% 0,100% 100%,12% 100%)}
+/* memories: scattered polaroids */
+.wallpics li a{display:block;background:#fff;padding:10px 10px 30px;border-radius:6px;box-shadow:0 18px 30px -18px #0a4838;rotate:-4deg;transition:rotate .4s,scale .4s}
+.wallpics li:nth-child(2n) a{rotate:3deg;translate:0 18px}
+.wallpics li:nth-child(3n) a{rotate:-1.5deg}
+.wallpics li a:hover{rotate:0deg;scale:1.12;position:relative;z-index:3}
+.wallpics img{border-radius:2px}
+.wallpics{padding-block:14px 30px}
+/* team and other photos: arch frame */
+.people img,.bio img,.split img{border-radius:220px 220px 18px 18px;border:5px solid #fff;outline:3px solid var(--sign);outline-offset:8px}
+@media (max-width:600px){.wallpics.strip{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.rows>*{display:flex!important;flex-direction:column;align-items:flex-start;gap:8px}
+.rows>*>*{margin:0;max-width:100%}
+.wall img:not(.mark){border-radius:28% 6% 28% 6%}
+@keyframes fx-morph{to{border-radius:6% 28% 6% 28%;box-shadow:18px 18px 0 #1f9d72,0 30px 50px -20px #0a4838}}
+.rows>*>*,.rows>*>*>*{display:flex!important;flex-direction:column;align-items:flex-start;gap:8px;width:100%;margin:0;padding-inline:0}

@@ -1,0 +1,20 @@
+---
+import Base from '../../layouts/Base.astro';
+import Head from '../../components/Head.astro';
+import { dict, langPaths, type Lang } from '../../i18n/index.ts';
+import { site, whatsappLink, international, readable } from '../../config/site.ts';
+import Messages from '../../components/Messages.astro';
+import Soon from '../../components/Soon.astro';
+import { formsReady } from '../../config/ready.ts';
+export const getStaticPaths = langPaths;
+const lang = Astro.params.lang as Lang;
+const t = dict[lang];
+---
+<Base lang={lang} path="admin/" title={t.admin.title} description={t.admin.description} priv>
+  <Head title={t.admin.title} />
+  {formsReady ? <>
+    <section class="sec" data-admin><noscript><p class="fact">{t.noscript}</p></noscript></section>
+    <Messages data={{ a: t.admin, form: t.form, errors: t.errors, topics: t.suggestions.topics, profile: `/${lang}/profile/` }} />
+    <script src="../../scripts/admin.ts"></script>
+  </> : <section class="sec"><Soon t={t} /></section>}
+</Base>

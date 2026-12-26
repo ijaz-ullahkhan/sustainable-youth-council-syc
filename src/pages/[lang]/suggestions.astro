@@ -1,0 +1,31 @@
+---
+import Base from '../../layouts/Base.astro';
+import Head from '../../components/Head.astro';
+import { dict, langPaths, type Lang } from '../../i18n/index.ts';
+import { site, whatsappLink, international, readable } from '../../config/site.ts';
+import Messages from '../../components/Messages.astro';
+import Soon from '../../components/Soon.astro';
+import { formsReady } from '../../config/ready.ts';
+export const getStaticPaths = langPaths;
+const lang = Astro.params.lang as Lang;
+const t = dict[lang];
+const s = t.suggestions;
+const optional = ` (${t.form.optional})`;
+---
+<Base lang={lang} path="suggestions/" title={s.title} description={s.description}>
+  <Head title={s.h1} lead={s.lead} />
+  <section class="sec">{formsReady ? <>
+    <noscript><p class="fact">{t.noscript} <a href={whatsappLink(t.whatsappHello)}>{t.errors.whatsapp}</a></p></noscript>
+    <form data-suggestion-form novalidate>
+      <div class="f"><label for="message">{s.message}</label><small id="msg-h">{s.urgent}</small><textarea id="message" name="message" maxlength="1000" aria-describedby="msg-h" required></textarea></div>
+      <div class="f"><label for="topic">{s.topic}<span class="opt">{optional}</span></label><select id="topic" name="topic">{Object.entries(s.topics).map(([k, v]) => <option value={k === 'none' ? '' : k}>{v}</option>)}</select></div>
+      <div class="f"><label for="name">{s.name}<span class="opt">{optional}</span></label><input type="text" id="name" name="name" maxlength="80" autocomplete="name"></div>
+      <div class="f"><label for="phone">{s.phone}<span class="opt">{optional}</span></label><small id="ph-h">{s.phoneHint}</small><input type="tel" id="phone" name="phone" maxlength="24" autocomplete="tel" aria-describedby="ph-h"></div>
+      <div class="trap" aria-hidden="true"><label for="website">Website</label><input type="text" id="website" name="website" tabindex="-1" autocomplete="off"></div>
+      <button class="btn" type="submit" disabled data-busy={t.form.sending}>{s.send}</button>
+    </form>
+    <div class="box good" data-done hidden tabindex="-1"><h2>{s.done}</h2><p>{s.doneText}</p><br><button class="btn quiet" type="button" data-again>{s.another}</button></div>
+    <Messages data={{ errors: t.errors, whatsapp: whatsappLink() }} />
+    <script src="../../scripts/suggest.ts"></script>
+  </> : <Soon t={t} />}</section>
+</Base>

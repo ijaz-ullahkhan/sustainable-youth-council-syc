@@ -1,0 +1,26 @@
+---
+import '../styles/site.css';
+import '../styles/fx.css';
+import Mark from '../components/Mark.astro';
+import { en } from '../i18n/en.ts';
+import { ur } from '../i18n/ur.ts';
+const full = (p: string) => new URL(p, Astro.site).href;
+---
+<!doctype html>
+<html lang="ur" dir="rtl">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{ur.org} | {en.org}</title>
+  <meta name="description" content={ur.home.description}>
+  <meta name="theme-color" content="#0E5A46">
+  <link rel="canonical" href={full('/')}><link rel="alternate" hreflang="ur" href={full('/ur/')}><link rel="alternate" hreflang="en" href={full('/en/')}><link rel="alternate" hreflang="x-default" href={full('/')}>
+  <link rel="icon" href="/icon.svg" type="image/svg+xml">
+</head>
+<body>
+  <main class="wall full"><div></div>
+    <div class="sec"><Mark /><br><h1>{ur.org}</h1><p lang="en" dir="ltr">{en.org}</p></div>
+    <div class="band on-band row"><a class="btn sign" href="/ur/">اردو میں پڑھیں</a><a class="btn quiet" href="/en/" lang="en" dir="ltr">Read in English</a></div>
+  </main>
+  <script src="../scripts/fx.ts"></script>
+</body>
+</html>

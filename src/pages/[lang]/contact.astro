@@ -1,0 +1,25 @@
+---
+import Base from '../../layouts/Base.astro';
+import Head from '../../components/Head.astro';
+import { dict, langPaths, type Lang } from '../../i18n/index.ts';
+import { site, whatsappLink, international, readable } from '../../config/site.ts';
+export const getStaticPaths = langPaths;
+const lang = Astro.params.lang as Lang;
+const t = dict[lang];
+const c = t.contact;
+---
+<Base lang={lang} path="contact/" title={c.title} description={c.description}>
+  <Head title={c.title} lead={c.lead} />
+  <section class="sec text">
+    <dl class="ways">
+      <dt>{c.whatsapp}</dt><dd><a href={whatsappLink(t.whatsappHello)} dir="ltr">{readable(site.whatsapp)}</a></dd>
+      <dt>{c.phone}</dt><dd><a href={`tel:${international(site.phone)}`} dir="ltr">{readable(site.phone)}</a></dd>
+      <dt>{c.email}</dt><dd><a href={`mailto:${site.email}`} dir="ltr">{site.email}</a></dd>
+      <dt>{c.place}</dt><dd>{c.placeText}</dd>
+      <dt>{c.social}</dt><dd><a href={site.tiktok} dir="ltr">TikTok @{site.tiktok.split('@')[1]}</a>{site.facebook && <><br><a href={site.facebook}>Facebook</a></>}</dd>
+    </dl>
+    <h2>{c.inviteTitle}</h2><p>{c.inviteText}</p>
+    <a class="btn" href={whatsappLink(c.inviteMessage)}>{c.inviteLink}</a>
+    <h2>{t.suggestions.title}</h2><p><a href={`/${lang}/suggestions/`}>{t.home.suggestLink}</a></p>
+  </section>
+</Base>

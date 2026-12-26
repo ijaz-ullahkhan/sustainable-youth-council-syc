@@ -1,0 +1,4 @@
+---
+const { title, lead, back, backText } = Astro.props as { title: string; lead?: string; back?: string; backText?: string };
+---
+<div class="head">{back && <a class="back" href={back}>{backText}</a>}<h1>{title}</h1>{lead && <p>{lead}</p>}</div>

@@ -1,0 +1,27 @@
+---
+import Base from '../../layouts/Base.astro';
+import Head from '../../components/Head.astro';
+import { dict, langPaths, type Lang } from '../../i18n/index.ts';
+import { site, whatsappLink, international, readable } from '../../config/site.ts';
+import Messages from '../../components/Messages.astro';
+export const getStaticPaths = langPaths;
+const lang = Astro.params.lang as Lang;
+const t = dict[lang];
+const d = t.donate;
+const { enabled, accounts } = site.donations;
+---
+<Base lang={lang} path="donate/" title={d.title} description={d.description}>
+  <Head title={d.title} lead={enabled ? d.onText : d.offTitle} />
+  <section class="sec text">
+    {enabled ? <>
+      {accounts.map((a) => <div class="acct"><h2>{d.kinds[a.kind]}</h2><span class="num">{a.kind === 'bank' ? a.number : readable(a.number)}</span><p>{d.accountName}: <bdi>{a.name}</bdi></p><button class="btn" type="button" data-copy={a.number}>{d.copy}</button></div>)}
+      <p class="fact"><b>{d.warn}</b></p><p>{d.zakat}</p>
+      <p>{d.owner}</p>
+      {site.registration.number ? <p>{d.registered}: <bdi>{site.registration.office}, {site.registration.number}</bdi></p> : <p data-unregistered>{d.unregistered} <a href={whatsappLink(t.whatsappHello)}>{t.errors.whatsapp}</a></p>}
+    </> : <><p>{d.offText}</p><p class="fact"><b>{d.offWarn}</b></p><a class="btn quiet" href={whatsappLink(t.whatsappHello)}>{t.errors.whatsapp}</a></>}
+    <h2>{d.helpTitle}</h2>
+    <ul><li><a href={`/${lang}/volunteer/`}>{d.help[0]}</a></li><li><a href={`/${lang}/contact/`}>{d.help[1]}</a></li><li>{d.help[2]}</li></ul>
+  </section>
+  {enabled && <Messages data={{ copied: d.copied, copyFailed: t.errors.copy }} />}
+  {enabled && <script src="../../scripts/copy.ts"></script>}
+</Base>

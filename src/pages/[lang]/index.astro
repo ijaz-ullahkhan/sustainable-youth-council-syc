@@ -1,0 +1,30 @@
+---
+import Base from '../../layouts/Base.astro';
+import Head from '../../components/Head.astro';
+import { dict, langPaths, type Lang } from '../../i18n/index.ts';
+import { site, whatsappLink, international, readable } from '../../config/site.ts';
+import Card from '../../components/Card.astro';
+import Photos from '../../components/Photos.astro';
+import group from '../../assets/group.webp';
+import groupMid from '../../assets/group-m.webp';
+import groupSmall from '../../assets/group-s.webp';
+import planting from '../../assets/planting.webp';
+import team from '../../assets/team.webp';
+export const getStaticPaths = langPaths;
+const lang = Astro.params.lang as Lang;
+const t = dict[lang];
+const h = t.home;
+---
+<Base lang={lang} path="" title={h.title} description={h.description} hero >
+  <Fragment slot="hero">
+    <div class="paint"><div class="say"><h1>{h.h1}</h1><p>{h.lead}</p></div><img class="hero" src={groupSmall.src} srcset={`${groupSmall.src} 640w, ${groupMid.src} 800w, ${group.src} 1200w`} sizes="(max-width: 900px) 100vw, 58vw" width={group.width} height={group.height} alt={t.alt.group} fetchpriority="high"></div>
+    <div class="band on-band row"><a class="btn sign" href={`/${lang}/volunteer/`}>{h.join}</a><a class="btn quiet" href={`/${lang}/work/`}>{h.see}</a></div>
+  </Fragment>
+  <section class="sec split"><h2>{h.work}</h2><ul class="rows">{t.programmes.map((p) => <li><a href={`/${lang}/work/${p.slug}/`}><h3>{p.name}</h3><p>{p.line}</p></a></li>)}</ul></section>
+  <section class="proof on-band"><img src={planting.src} width={planting.width} height={planting.height} alt={t.alt.planting} loading="lazy"><div><h2>{h.result}</h2><p class="when">{h.resultWhen} {t.supporter}</p><h3>{h.vision}</h3><ul>{h.visionList.map((v) => <li>{v}</li>)}</ul></div></section>
+  <section class="sec split"><div><h2>{t.events.title}</h2><p class="soft">{t.events.note}</p></div><ul class="rows">{t.events.list.map((e) => <li><a href={`/${lang}/work/${e.slug}/`}><h3>{e.name}</h3><p>{e.when}</p></a></li>)}</ul></section>
+  <section class="sec tint join"><div><h2>{h.how}</h2><ol class="steps">{h.steps.map((s) => <li><div><h3>{s.title}</h3><p>{s.text}</p></div></li>)}</ol><a class="btn" href={`/${lang}/volunteer/`}>{h.join}</a></div><Card t={t} sample /></section>
+  <section class="sec"><div class="ask"><h2>{t.memories.title}</h2><a class="btn quiet" href={`/${lang}/memories/`}>{t.memories.all}</a></div><br><Photos t={t} strip names={['two-planting', 'sapling', 'elder', 'roadside']} /></section>
+  <section class="sec tint people"><div><h2>{h.people}</h2><p>{h.peopleText}</p><a class="btn quiet" href={`/${lang}/volunteers/`}>{h.peopleLink}</a></div><img src={team.src} width={team.width} height={team.height} alt={t.alt.team} loading="lazy"></section>
+  <section class="sec ask"><div><h2>{h.suggest}</h2><p class="soft">{h.suggestText}</p></div><a class="btn" href={`/${lang}/suggestions/`}>{h.suggestLink}</a></section>
+</Base>

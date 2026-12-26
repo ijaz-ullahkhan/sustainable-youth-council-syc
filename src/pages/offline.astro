@@ -1,0 +1,16 @@
+---
+import '../styles/site.css';
+import Mark from '../components/Mark.astro';
+import { en } from '../i18n/en.ts';
+import { ur } from '../i18n/ur.ts';
+const off = true;
+const text = off ? { ur: ur.offline, en: en.offline } : {
+  ur: { title: 'یہ صفحہ نہیں ملا', text: 'ہو سکتا ہے پتہ غلط ہو یا صفحہ ہٹا دیا گیا ہو۔' },
+  en: { title: 'Page not found', text: 'The address may be wrong, or the page may have moved.' },
+};
+---
+<!doctype html>
+<html lang="ur" dir="rtl">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>{text.ur.title} | {text.en.title}</title><meta name="description" content={text.en.text}><meta name="robots" content="noindex"><link rel="icon" href="/icon.svg" type="image/svg+xml"></head>
+<body><main class="sec text"><Mark /><h1>{text.ur.title}</h1><p>{text.ur.text}</p><a class="btn" href="/ur/">{ur.nav.home}</a><div lang="en" dir="ltr"><h2>{text.en.title}</h2><p>{text.en.text}</p><a class="btn quiet" href="/en/">{en.nav.home}</a></div></main></body>
+</html>

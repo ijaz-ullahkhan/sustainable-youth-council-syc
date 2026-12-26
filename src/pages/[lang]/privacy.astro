@@ -1,0 +1,14 @@
+---
+import Base from '../../layouts/Base.astro';
+import Head from '../../components/Head.astro';
+import { dict, langPaths, type Lang } from '../../i18n/index.ts';
+import { site, whatsappLink, international, readable } from '../../config/site.ts';
+export const getStaticPaths = langPaths;
+const lang = Astro.params.lang as Lang;
+const t = dict[lang];
+const p = t.privacy;
+---
+<Base lang={lang} path="privacy/" title={p.title} description={p.description}>
+  <Head title={p.title} lead={p.lead} />
+  <section class="sec text">{p.sections.map((s) => <><h2>{s.title}</h2><p>{s.text}</p></>)}<div class="row"><a class="btn quiet" href={`/${lang}/profile/`}>{t.profile.title}</a><a class="btn quiet" href={whatsappLink(t.whatsappHello)}>{t.errors.whatsapp}</a></div></section>
+</Base>

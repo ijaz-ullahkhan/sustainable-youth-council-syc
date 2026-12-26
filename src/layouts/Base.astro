@@ -1,0 +1,66 @@
+---
+import '../styles/site.css';
+import '../styles/fx.css';
+import Mark from '../components/Mark.astro';
+import { dict, langs, type Lang } from '../i18n/index.ts';
+import { site, whatsappLink } from '../config/site.ts';
+
+interface Props { lang: Lang; path: string; title: string; description: string; hero?: boolean; priv?: boolean; preload?: string }
+const { lang, path, title, description, hero, priv, preload } = Astro.props;
+const t = dict[lang];
+const other: Lang = lang === 'ur' ? 'en' : 'ur';
+const at = (l: Lang, p = path) => `/${l}/${p}`;
+const full = (p: string) => new URL(p, Astro.site).href;
+const main = [['work/', t.nav.work], ['memories/', t.nav.memories], ['president/', t.nav.president], ['volunteer/', t.nav.volunteer], ['donate/', t.nav.donate], ['about/', t.nav.about], ['contact/', t.nav.contact]] as const;
+const more = [['volunteers/', t.nav.volunteers], ['suggestions/', t.nav.suggestions], ['profile/', t.nav.profile], ['privacy/', t.nav.privacy]] as const;
+const current = (p: string) => (path === p ? 'page' : undefined);
+const pageTitle = `${title} | ${t.org}`;
+---
+<!doctype html>
+<html lang={lang} dir={lang === 'ur' ? 'rtl' : 'ltr'}>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{pageTitle}</title>
+  <meta name="description" content={description}>
+  <meta name="theme-color" content="#0E5A46">
+  {priv ? <meta name="robots" content="noindex, nofollow"> : <>
+    <link rel="canonical" href={full(at(lang))}>
+    {langs.map((l) => <link rel="alternate" hreflang={l} href={full(at(l))}>)}
+    <link rel="alternate" hreflang="x-default" href={full(path ? at('ur') : '/')}>
+    <meta property="og:title" content={pageTitle}>
+    <meta property="og:description" content={description}>
+    <meta property="og:type" content="website">
+    <meta property="og:image" content={full('/share.jpg')}>
+    <meta property="og:locale" content={lang === 'ur' ? 'ur_PK' : 'en_GB'}>
+  </>}
+  <meta name="referrer" content={priv ? 'no-referrer' : 'strict-origin-when-cross-origin'}>
+  <link rel="icon" href="/icon.svg" type="image/svg+xml">
+  <link rel="manifest" href="/site.webmanifest">
+  {preload && <link rel="preload" as="image" href={preload} fetchpriority="high">}
+</head>
+<body>
+  <a class="skip" href="#main">{t.skip}</a>
+  <div class:list={hero && 'wall'}>
+    <header class="top">
+      <a class="brand" href={at(lang, '')}><Mark /><span>{t.org}</span></a>
+      <nav class="links" aria-label={t.menu}>{main.map(([p, n]) => <a href={at(lang, p)} aria-current={current(p)}>{n}</a>)}</nav>
+      <a class="lang" href={at(other)} lang={other} hreflang={other}><span>{t.other}</span>{' '}<span class="vh" lang={lang}>{t.otherLabel}</span></a>
+      <details class="menu"><summary>{t.menu}</summary><nav aria-label={t.menu}>{[...main, ...more].map(([p, n]) => <a href={at(lang, p)} aria-current={current(p)}>{n}</a>)}</nav></details>
+    </header>
+    <slot name="hero" />
+  </div>
+  <main id="main" tabindex="-1"><slot /></main>
+  <footer class="foot on-band">
+    <div>
+      <p>{t.footer}</p>
+      <p>{t.independent}</p>
+      <p><a href={`mailto:${site.email}`} dir="ltr">{site.email}</a><br><a href={site.tiktok} dir="ltr">TikTok @{site.tiktok.split('@')[1]}</a>{site.facebook && <><br><a href={site.facebook} dir="ltr">Facebook</a></>}</p>
+    </div>
+    <nav aria-label={t.org}>{[...main, ...more].map(([p, n]) => <a href={at(lang, p)}>{n}</a>)}</nav>
+  </footer>
+  {!priv && <nav class="dock" aria-label={t.contact.title}><a href={at(lang, 'volunteer/')}>{t.dock.join}</a><a href={at(lang, 'donate/')}>{t.dock.donate}</a><a href={whatsappLink(t.whatsappHello)}>{t.dock.whatsapp}</a></nav>}
+  <script src="../scripts/base.ts"></script>
+  <script src="../scripts/fx.ts"></script>
+</body>
+</html>

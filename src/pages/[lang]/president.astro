@@ -1,0 +1,14 @@
+---
+import Base from '../../layouts/Base.astro';
+import Head from '../../components/Head.astro';
+import { dict, langPaths, type Lang } from '../../i18n/index.ts';
+import portrait from '../../assets/president.webp';
+export const getStaticPaths = langPaths;
+const lang = Astro.params.lang as Lang;
+const t = dict[lang];
+const p = t.president;
+---
+<Base lang={lang} path="president/" title={p.title} description={p.description} preload={portrait.src}>
+  <div class="head lead"><img src={portrait.src} width={portrait.width} height={portrait.height} alt={p.photo}><div><p>{p.role}</p><h1>{p.name}</h1><p>{p.intro}</p></div></div>
+  <section class="sec bio">{p.sections.map((s) => <div class="split"><h2>{s.title}</h2><ul class="plain">{s.items.map((i) => <li>{i}</li>)}</ul></div>)}</section>
+</Base>

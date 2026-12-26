@@ -1,0 +1,16 @@
+---
+import Base from '../../../layouts/Base.astro';
+import Head from '../../../components/Head.astro';
+import { dict, langPaths, type Lang } from '../../../i18n/index.ts';
+import { site, whatsappLink, international, readable } from '../../../config/site.ts';
+import Photos from '../../../components/Photos.astro';
+export const getStaticPaths = langPaths;
+const lang = Astro.params.lang as Lang;
+const t = dict[lang];
+const w = t.work;
+---
+<Base lang={lang} path="work/" title={w.title} description={w.description}>
+  <Head title={w.title} lead={w.lead} />
+  <section class="sec"><ul class="rows">{t.programmes.map((p) => <li><a href={`/${lang}/work/${p.slug}/`}><h2>{p.name}</h2><p>{p.line}</p></a></li>)}</ul></section>
+  <section class="sec tint"><div class="ask"><h2>{t.memories.title}</h2><a class="btn quiet" href={`/${lang}/memories/`}>{t.memories.all}</a></div><br><Photos t={t} strip names={['four-planting', 'by-the-canal', 'three-hands', 'hoe']} /></section>
+</Base>

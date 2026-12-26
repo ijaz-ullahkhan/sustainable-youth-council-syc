@@ -1,0 +1,26 @@
+---
+import Base from '../../layouts/Base.astro';
+import Head from '../../components/Head.astro';
+import { dict, langPaths, type Lang } from '../../i18n/index.ts';
+import { site, whatsappLink, international, readable } from '../../config/site.ts';
+import VolunteerForm from '../../components/VolunteerForm.astro';
+import Messages from '../../components/Messages.astro';
+import Soon from '../../components/Soon.astro';
+import { formsReady } from '../../config/ready.ts';
+export const getStaticPaths = langPaths;
+const lang = Astro.params.lang as Lang;
+const t = dict[lang];
+const v = t.volunteer;
+---
+<Base lang={lang} path="volunteer/" title={v.title} description={v.description}>
+  <Head title={v.title} lead={v.lead} />
+  <section class="sec">
+    {formsReady ? <>
+      <p><a href={`/${lang}/profile/`}>{v.already}</a></p>
+      <noscript><p class="fact">{t.noscript} <a href={whatsappLink(t.whatsappHello)}>{t.errors.whatsapp}</a></p></noscript>
+      <VolunteerForm t={t} lang={lang} />
+      <Messages data={{ errors: t.errors, whatsapp: whatsappLink(t.whatsappHello), profile: `/${lang}/profile/` }} />
+      <script src="../../scripts/register.ts"></script>
+    </> : <Soon t={t} />}
+  </section>
+</Base>

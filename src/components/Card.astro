@@ -1,0 +1,17 @@
+---
+import Mark from './Mark.astro';
+import type { Dict } from '../i18n/en.ts';
+interface Props { t: Dict; sample?: boolean }
+const { t, sample } = Astro.props;
+---
+<div class="card" data-card>
+  <div class="card-top">
+    <img class="photo" data-card-photo crossorigin="anonymous" src="/no-photo.svg" alt="" width="104" height="130">
+    <p class="card-org"><Mark />{t.org}</p>
+  </div>
+  <div class="card-low">
+    <p class="card-name" data-card-name>{sample ? t.card.sample : ''}</p>
+    <p data-card-role>{sample ? `${t.card.role}: ${t.card.sampleRole}` : ''}</p>
+    <span class="code" data-card-code>{sample ? 'SYC-00-0000' : ''}</span>
+  </div>
+</div>

@@ -1,0 +1,49 @@
+---
+import type { Dict } from '../i18n/en.ts';
+import type { Lang } from '../i18n/index.ts';
+interface Props { t: Dict; lang: Lang; edit?: boolean }
+const { t, lang, edit } = Astro.props;
+const f = t.form;
+const optional = ` (${f.optional})`;
+---
+<form data-volunteer-form novalidate>
+  <fieldset>
+    <legend>{f.you}</legend>
+    <div class="f"><label for="name">{f.name}</label><input type="text" id="name" name="name" autocomplete="name" maxlength="80" required></div>
+    <div class="f"><label for="phone">{f.phone}</label><small id="phone-h">{f.phoneHint}</small><input type="tel" id="phone" name="phone" autocomplete="tel" maxlength="24" aria-describedby="phone-h" required></div>
+    <div class="f"><label for="area">{f.area}</label><input type="text" id="area" name="area" autocomplete="address-level2" maxlength="80" required></div>
+    <div class="f">
+      <p class="q" id="photo-q">{f.photo}</p><small id="photo-h">{f.photoHint}</small>
+      <div class="pick"><img class="photo" data-preview src="/no-photo.svg" alt="" data-alt={f.preview} width="104" height="130"><input type="file" id="photo" name="photo" accept="image/*" aria-labelledby="photo-q photo-l" aria-describedby="photo-h"><label class="btn quiet" for="photo" id="photo-l" data-change={f.change}>{f.choose}</label></div>
+    </div>
+    <div class="f" role="radiogroup" aria-labelledby="age-q" id="adult" tabindex="-1">
+      <p class="q" id="age-q">{f.age}</p>
+      <label class="check"><input type="radio" name="adult" value="yes"><span>{f.yes}</span></label>
+      <label class="check"><input type="radio" name="adult" value="no"><span>{f.no}</span></label>
+    </div>
+    <details class="extra" open={edit}><summary class="more">{f.more}<span class="opt">{optional}</span></summary>
+    <div class="f"><label for="occupation">{f.occupation}<span class="opt">{optional}</span></label><small id="occ-h">{f.occupationHint}</small><input type="text" id="occupation" name="occupation" maxlength="120" aria-describedby="occ-h"></div>
+    <div class="f"><label for="school">{f.school}<span class="opt">{optional}</span></label><input type="text" id="school" name="school" maxlength="100"></div>
+    <div class="f"><label for="class_name">{f.class_name}<span class="opt">{optional}</span></label><input type="text" id="class_name" name="class_name" maxlength="40"></div>
+    <div class="f"><label for="skills">{f.skills}<span class="opt">{optional}</span></label><textarea id="skills" name="skills" maxlength="300"></textarea></div>
+    </details>
+  </fieldset>
+  <fieldset data-guardian hidden>
+    <legend>{f.guardian}</legend>
+    <p class="soft">{f.guardianText}</p>
+    <div class="f"><label for="guardian_name">{f.guardian_name}</label><input type="text" id="guardian_name" name="guardian_name" maxlength="80"></div>
+    <div class="f"><label for="guardian_phone">{f.guardian_phone}</label><input type="tel" id="guardian_phone" name="guardian_phone" maxlength="24"></div>
+    <div class="f"><label class="check"><input type="checkbox" id="guardian_ok" name="guardian_ok"><span>{f.guardian_ok}</span></label></div>
+    <label class="check"><input type="checkbox" id="guardian_photo_ok" name="guardian_photo_ok"><span>{f.guardian_photo_ok}<span class="opt">{optional}</span></span></label>
+  </fieldset>
+  <fieldset>
+    <legend>{f.showTitle}</legend>
+    <label class="check"><input type="checkbox" id="show_public" name="show_public" aria-describedby="show-a show-m"><span>{f.show_public}<span class="opt">{optional}</span></span></label>
+    <p class="soft" id="show-a" data-show-adult>{f.showAdult}</p>
+    <p class="soft" id="show-m" data-show-minor hidden>{f.showMinor}</p>
+    <div class="f"><label class="check"><input type="checkbox" id="agree" name="agree"><span>{f.agree}</span></label></div>
+    <p><a href={`/${lang}/privacy/`}>{f.privacy}</a></p>
+  </fieldset>
+  <div class="trap" aria-hidden="true"><label for="website">Website</label><input type="text" id="website" name="website" tabindex="-1" autocomplete="off"></div>
+  <button class="btn" type="submit" disabled data-busy={edit ? f.saving : f.sending}>{edit ? f.save : f.send}</button>
+</form>

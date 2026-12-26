@@ -1,0 +1,25 @@
+---
+import Base from '../../../layouts/Base.astro';
+import Head from '../../../components/Head.astro';
+import { dict, langPaths, type Lang } from '../../../i18n/index.ts';
+import { site, whatsappLink, international, readable } from '../../../config/site.ts';
+import Photos from '../../../components/Photos.astro';
+export const getStaticPaths = () => langPaths().flatMap(({ params }) => dict[params.lang].programmes.map((p) => ({ params: { ...params, slug: p.slug } })));
+const lang = Astro.params.lang as Lang;
+const t = dict[lang];
+const w = t.work;
+const p = t.programmes.find((x) => x.slug === Astro.params.slug)!;
+const next = t.events.list.find((e) => e.slug === p.slug);
+const trees = p.slug === 'tree-plantation';
+---
+<Base lang={lang} path={`work/${p.slug}/`} title={p.name} description={`${p.line} ${p.who}`}>
+  <Head title={p.name} lead={p.line} back={`/${lang}/work/`} backText={w.all} />
+  <section class="sec text">
+    <h2>{w.what}</h2><p>{p.what}</p>
+    {p.result && <div class="fact"><h2>{w.result}</h2><p>{p.result}</p>{trees && <p>{t.supporter}</p>}</div>}
+    <h2>{w.who}</h2><p>{p.who}</p>
+    <h2>{w.next}</h2>{next ? <p><b>{next.name}</b><br>{next.when}. {t.events.note}</p> : <p>{w.nextNone}</p>}
+    <div class="row"><a class="btn" href={`/${lang}/volunteer/`}>{t.home.join}</a><a class="btn quiet" href={whatsappLink(`${w.askText} ${p.name}`)}>{w.ask}</a></div>
+  </section>
+  {trees && <section class="sec tint"><Photos t={t} strip names={['seedling', 'roadside', 'wall-plants', 'sapling']} /><br><a class="btn quiet" href={`/${lang}/memories/`}>{t.memories.all}</a></section>}
+</Base>

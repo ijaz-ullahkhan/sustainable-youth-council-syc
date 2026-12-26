@@ -1,0 +1,41 @@
+---
+import Base from '../../layouts/Base.astro';
+import Head from '../../components/Head.astro';
+import { dict, langPaths, type Lang } from '../../i18n/index.ts';
+import { site, whatsappLink, international, readable } from '../../config/site.ts';
+import VolunteerForm from '../../components/VolunteerForm.astro';
+import Card from '../../components/Card.astro';
+import Messages from '../../components/Messages.astro';
+import Soon from '../../components/Soon.astro';
+import { formsReady } from '../../config/ready.ts';
+export const getStaticPaths = langPaths;
+const lang = Astro.params.lang as Lang;
+const t = dict[lang];
+const p = t.profile;
+---
+<Base lang={lang} path="profile/" title={p.title} description={p.description} priv>
+  <Head title={p.title} />
+  <section class="sec">{formsReady ? <>
+    <noscript><p class="fact">{t.noscript}</p></noscript>
+    <div class="box good no-print" data-new hidden tabindex="-1"><h2>{p.newTitle}</h2><p>{p.newText}</p></div>
+    <p data-state role="status" tabindex="-1">{p.loading}</p>
+    <p data-help hidden><a class="btn quiet" href={whatsappLink(t.whatsappHello)}>{t.errors.whatsapp}</a></p>
+    <div data-profile hidden>
+      <p class="fact" data-task hidden><b>{p.task}</b><br><span></span></p>
+      <h2>{p.cardTitle}</h2><p class="soft" data-wait hidden>{p.cardWait}</p><br>
+      <Card t={t} />
+      <br><div class="row no-print" data-card-buttons hidden><button class="btn" type="button" data-save>{p.save}</button><button class="btn quiet" type="button" data-print>{p.print}</button></div>
+      <div class="no-print safe"><h2>{p.linkTitle}</h2><p class="soft">{p.linkText}</p><p class="link" data-link></p><div class="row"><a class="btn" data-send href={whatsappLink()} target="_blank" rel="noopener noreferrer">{p.send}</a><button class="btn quiet" type="button" data-copy-link>{p.copyLink}</button></div></div>
+      <div class="no-print" data-edit>
+        <br><br><h2>{p.edit}</h2><p class="soft">{p.editText}</p>
+        <VolunteerForm t={t} lang={lang} edit />
+      </div>
+      <div class="no-print">
+        <br><br><h2>{p.leave}</h2><p class="soft">{p.leaveText}</p><br>
+        <div class="row"><button class="btn quiet" type="button" data-leave>{p.leaveButton}</button><button class="btn danger" type="button" data-leave-sure hidden>{p.leaveSure}</button><button class="btn quiet" type="button" data-leave-cancel hidden>{p.leaveCancel}</button><button class="btn quiet" type="button" data-forget>{p.forget}</button></div>
+      </div>
+    </div>
+    <Messages data={{ errors: t.errors, p, card: t.card, org: t.org, whatsapp: whatsappLink(t.whatsappHello) }} />
+    <script src="../../scripts/profile.ts"></script>
+  </> : <Soon t={t} />}</section>
+</Base>

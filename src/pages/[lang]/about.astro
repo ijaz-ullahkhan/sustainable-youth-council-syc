@@ -1,0 +1,22 @@
+---
+import Base from '../../layouts/Base.astro';
+import Head from '../../components/Head.astro';
+import { dict, langPaths, type Lang } from '../../i18n/index.ts';
+import { site, whatsappLink, international, readable } from '../../config/site.ts';
+import team from '../../assets/team.webp';
+export const getStaticPaths = langPaths;
+const lang = Astro.params.lang as Lang;
+const t = dict[lang];
+const a = t.about;
+---
+<Base lang={lang} path="about/" title={a.title} description={a.description}>
+  <Head title={a.title} lead={a.lead} />
+  <section class="sec text">
+    <h2>{a.aimTitle}</h2><p>{a.aim}</p>
+    <h2>{t.home.vision}</h2><ul>{t.home.visionList.map((v) => <li>{v}</li>)}</ul>
+    <h2>{t.work.result}</h2><p>{t.programmes[0]!.result}</p>
+    <h2>{a.founderTitle}</h2><p>{a.founder}</p><p><a href={`/${lang}/president/`}>{a.founderLink}</a></p><h2>{a.supportTitle}</h2><p>{t.supporter}</p><br>
+    <img src={team.src} width={team.width} height={team.height} alt={t.alt.team} loading="lazy">
+    <h2>{a.openTitle}</h2><ul>{a.open.map((o) => <li>{o}</li>)}</ul>
+  </section>
+</Base>

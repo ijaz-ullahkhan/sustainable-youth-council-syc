@@ -1,0 +1,14 @@
+---
+import Base from '../../layouts/Base.astro';
+import Head from '../../components/Head.astro';
+import { dict, langPaths, type Lang } from '../../i18n/index.ts';
+import Photos from '../../components/Photos.astro';
+export const getStaticPaths = langPaths;
+const lang = Astro.params.lang as Lang;
+const t = dict[lang];
+const m = t.memories;
+---
+<Base lang={lang} path="memories/" title={m.title} description={m.description}>
+  <Head title={m.title} lead={m.lead} />
+  <section class="sec"><Photos t={t} /><br><br><div class="row"><a class="btn" href={`/${lang}/volunteer/`}>{t.home.join}</a><a class="btn quiet" href={`/${lang}/work/tree-plantation/`}>{t.programmes[0]!.name}</a></div></section>
+</Base>

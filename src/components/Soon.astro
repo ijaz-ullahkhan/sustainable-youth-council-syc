@@ -1,0 +1,6 @@
+---
+import type { Dict } from '../i18n/en.ts';
+import { whatsappLink } from '../config/site.ts';
+const { t } = Astro.props as { t: Dict };
+---
+<div class="fact" data-soon><h2>{t.soon.title}</h2><p>{t.soon.text}</p><br><a class="btn" href={whatsappLink(t.whatsappHello)}>{t.errors.whatsapp}</a></div>

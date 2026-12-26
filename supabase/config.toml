@@ -1,0 +1,9 @@
+project_id = "syc-website"
+
+[auth]
+# Only organisers have accounts, and they are added by hand.
+enable_signup = false
+
+[functions.api]
+# Visitors are not signed in. The API checks organisers itself.
+verify_jwt = false

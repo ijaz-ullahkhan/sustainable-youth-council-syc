@@ -1,0 +1,28 @@
+---
+import Base from '../../layouts/Base.astro';
+import Head from '../../components/Head.astro';
+import { dict, langPaths, type Lang } from '../../i18n/index.ts';
+import { site, whatsappLink, international, readable } from '../../config/site.ts';
+import Messages from '../../components/Messages.astro';
+import Soon from '../../components/Soon.astro';
+import { formsReady } from '../../config/ready.ts';
+export const getStaticPaths = langPaths;
+const lang = Astro.params.lang as Lang;
+const t = dict[lang];
+const v = t.volunteers;
+---
+<Base lang={lang} path="volunteers/" title={v.title} description={v.description}>
+  <Head title={v.title} lead={v.lead} />
+  <section class="sec">
+    {formsReady ? <>
+      <noscript><p class="fact">{t.noscript}</p></noscript>
+      <p data-state role="status">{v.loading}</p>
+      <div data-team hidden><h2>{v.team}</h2><br><ul class="faces"></ul><br><br></div>
+      <div data-others hidden><h2>{v.others}</h2><br><ul class="faces"></ul></div>
+      <br><button class="btn quiet" type="button" data-more hidden>{v.more}</button>
+      <br><br><a class="btn" href={`/${lang}/volunteer/`}>{t.home.join}</a>
+      <Messages data={v} />
+      <script src="../../scripts/volunteers.ts"></script>
+    </> : <Soon t={t} />}
+  </section>
+</Base>
