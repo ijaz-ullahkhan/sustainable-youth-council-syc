@@ -1,0 +1,5 @@
+User-agent: *
+Disallow: /ur/admin/
+Disallow: /en/admin/
+Disallow: /ur/profile/
+Disallow: /en/profile/
